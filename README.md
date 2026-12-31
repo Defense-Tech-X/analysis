@@ -2,7 +2,7 @@
 
 Offline analysis of recorded flights, and the only place where the model is refined: the experiments of `calibrate` check it and never change it. Raw logs are read only by this code; the reports it prints are short enough for an LLM.
 
-Only **accepted** flights may go into a fit: nothing but the model's sticks moved the drone (`ROADMAP.md`, «Отметки полётов»). The tools do not know the marks yet (S4b), so list the accepted sessions by hand. On their own they skip only failed, aborted and unfinished flights, and a `completed` flight can still be unfit.
+Only **accepted** flights may go into a fit: nothing but the model's sticks moved the drone (the marks are in `sessions/FLIGHTS.md`). The tools do not know the marks yet, so list the accepted sessions by hand. On their own they skip only failed, aborted and unfinished flights, and a `completed` flight can still be unfit.
 
 ## Setup
 
@@ -87,7 +87,7 @@ Legend, the model at the start, phases with their intent, a table of 0.2 s windo
 
 ## analyze
 
-The older fit over 5 s windows, one flight at a time; superseded by `model_check` and removed in S11.
+The older fit over 5 s windows, one flight at a time; superseded by `model_check` and to be removed (`ROADMAP.md`, «Долги»).
 
 ## Conclusions
 
