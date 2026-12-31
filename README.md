@@ -51,7 +51,7 @@ Six flights take about 40 s.
 
 ## film_check: where the drone really was
 
-The flight's estimate cannot check itself: in 1683811178302 it showed the drone standing still while it drifted 6 px ahead. `film_check` looks for patches of the picture at the start position directly in later pictures of a film, solves the camera pose from them and prints it next to the flight's own.
+The flight's estimate cannot check itself: in 1683811178302 it showed the drone standing still while it drifted 6 px ahead. `film_check` looks for patches of the picture at the start position directly in later pictures of a film, each turned to the tilt of that one. The depths of the patches and the camera poses of all these pictures, the one on the ground included, are solved together and printed next to the flight's own.
 
 Film the flight in another terminal, from before the takeoff to the landing:
 
@@ -65,7 +65,7 @@ Then, in `analysis`:
 .\.venv\Scripts\python.exe film_check.py ..\sessions\<id> ..\film.bin
 ```
 
-It shares the camera's focal length and angle and the px of height with the plant, not its points.
+It shares the camera (`plant/estimate/Camera.hpp`), the px of height and the tilt at the start position with the plant, not its points. Its own error is about 0.1 px of the picture; compare the places, the tilts differ by a constant when the drone was turning at the anchor. Run it after the flight, not during it: it loads the processor.
 
 ## observer_check: check the speed observer
 
@@ -88,6 +88,14 @@ Legend, the model at the start, phases with their intent, a table of 0.2 s windo
 ## analyze
 
 The older fit over 5 s windows, one flight at a time; superseded by `model_check` and removed in S11.
+
+## Conclusions
+
+- **An estimate cannot check itself.** By its own numbers every hold is perfect; only the film shows a drift. `film_check` comes before a hold is called good.
+- **Fit whole flights together, check on the ones left out.** A coefficient from one flight or one part of it carries that flight's px and wind.
+- **The px belong to the flight:** the push per degree differs from 0.70 to 1.2 between calm flights while the delay, the lag and the drag stay. Compare the axes and the flights by those first.
+- **Windy flights check the hold, not the model:** a gust and a weak push look alike.
+- **Solve depths and motion together.** Depths taken from an assumed vertical climb gave false places, in the plant and in the first `film_check` alike.
 
 ## Layout
 
